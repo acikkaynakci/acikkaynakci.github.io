@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Claude telefonuna uygulama kursun</title><meta name="description" content="Android telefonunu Wi-Fi üzerinden bağla, promptu kopyala: Claude Code uygulamayı yazsın, telefonuna kursun ve kendisi denesin."><meta property="og:title" content="Claude telefonuna uygulama kursun"><meta property="og:description" content="Android telefonunu Wi-Fi üzerinden bağla, promptu kopyala: Claude Code uygulamayı yazsın, telefonuna kursun ve kendisi denesin."><meta property="og:image" content="https://acikkaynakci.github.io/assets/logo.png"><meta property="og:url" content="https://acikkaynakci.github.io/telefon/"><link rel="icon" href="/assets/logo.png"><style>@font-face{font-family:Barlow;font-weight:500;font-display:swap;src:url(/assets/barlow-latin-500.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+2000-206F,U+20AC}@font-face{font-family:Barlow;font-weight:500;font-display:swap;src:url(/assets/barlow-latin-ext-500.woff2) format("woff2");unicode-range:U+0100-0130,U+0132-024F,U+1E00-1EFF}@font-face{font-family:Barlow;font-weight:700;font-display:swap;src:url(/assets/barlow-latin-700.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+2000-206F,U+20AC}@font-face{font-family:Barlow;font-weight:700;font-display:swap;src:url(/assets/barlow-latin-ext-700.woff2) format("woff2");unicode-range:U+0100-0130,U+0132-024F,U+1E00-1EFF}@font-face{font-family:"Big Shoulders Display";font-weight:900;font-display:swap;src:url(/assets/bsd-latin-900.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+2000-206F,U+20AC}@font-face{font-family:"Big Shoulders Display";font-weight:900;font-display:swap;src:url(/assets/bsd-latin-ext-900.woff2) format("woff2");unicode-range:U+0100-0130,U+0132-024F,U+1E00-1EFF}
+:root{color-scheme:light dark;--bg:light-dark(#F7F1E5,#1B1E22);--ink:light-dark(#1F2226,#F4EBDD);--soft:light-dark(#4A525B,#B9BFC5);--sheet:light-dark(#FFFDF8,#272B30);--line:light-dark(#DCD0BA,#3D434A);--yel:#FFC21A;--dark:#1F2226;--green:light-dark(#0F5B46,#5FC9A6)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}html{scroll-padding-top:24px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Inter,Arial,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(32px,5vw,68px);padding-inline:max(5vw,16px)}.in{max-width:1120px;margin:auto}
+h1,h2{font-family:"Big Shoulders Display","Arial Narrow",Impact,sans-serif;font-weight:900;line-height:1.05;margin:0;text-wrap:balance}
+h1{font-size:clamp(42px,6.4vw,68px)}h2{font-size:clamp(32px,4vw,44px)}h3{font-size:19px;line-height:1.3;margin:0 0 4px}
+p{margin:0;max-width:66ch}a{color:inherit}
+.top{background:var(--yel);color:var(--dark);padding-bottom:0}
+.top .in{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(24px,5vw,72px);align-items:end}
+.say{padding-bottom:clamp(32px,5vw,68px)}.say p{font-size:19px;margin:18px 0 26px}
+.go,button{display:inline-block;border:0;border-radius:10px;background:var(--dark);color:#FFFDF8;font:700 17px/1.2 Inter,Arial,sans-serif;padding:15px 22px;min-height:48px;text-decoration:none;cursor:pointer}
+:focus-visible{outline:3px solid #2F6090;outline-offset:3px}
+.phone{background:#0B0D0F;color:#F7F8FA;border-radius:40px 40px 0 0;padding:12px 12px 0;box-shadow:inset 0 0 0 2px #596067;font-family:Roboto,Arial,sans-serif;width:100%;max-width:400px;justify-self:center}
+.glass{background:#0A1014;border-radius:30px 30px 0 0;overflow:hidden;padding-bottom:26px}
+.bar{display:flex;gap:12px;align-items:center;padding:18px 18px 12px;border-bottom:1px solid #1C2327}.bar i{flex:none;width:40px;height:40px;border-radius:50%;background:linear-gradient(#E48A8E 0 45%,#5A5A86 45% 65%,#1B3D45 65%)}
+.bar b{display:block;font-weight:500;font-size:18px;line-height:1.25}.bar span{font-size:14px;color:#C8CFCF}
+.chat{display:grid;gap:8px;padding:14px 14px 0}.m{border-radius:15px;padding:7px 12px 9px;font-size:16px;line-height:1.4;max-width:86%;position:relative;overflow-wrap:anywhere}
+.me{background:#144D37;justify-self:end}.ai{background:#20272B;justify-self:start}.ai b{display:block;color:#FF8F6B;font-size:14px;font-weight:500}.link{color:#5CC8F2}
+.r{position:absolute;right:10px;bottom:-14px;background:#20272B;border:2px solid #0A1014;border-radius:20px;padding:0 6px;font-size:14px;line-height:22px}.gap{margin-bottom:12px}
+.need{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px 32px;margin-top:24px}.need p,.know p,.steps p{color:var(--soft);font-size:16px}
+.make{background:var(--sheet);border-block:1px solid var(--line)}.two{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(24px,4vw,56px);margin-top:26px}
+label{display:block;font-weight:700;margin:0 0 6px}input,textarea,select{width:100%;font:16px/1.45 Inter,Arial,sans-serif;color:var(--ink);background:var(--bg);border:2px solid var(--line);border-radius:10px;padding:11px 13px;min-height:48px;margin-bottom:18px}textarea{min-height:132px;resize:vertical}
+.box{border-radius:14px;overflow:hidden;background:#1F2226;color:#F4EBDD}.head{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;padding:12px 12px 12px 18px;background:#2B2F34;font-weight:700}
+.head button{background:var(--yel);color:var(--dark)}pre{margin:0;padding:18px;max-height:440px;overflow:auto;font:14px/1.6 "JetBrains Mono",Consolas,monospace;white-space:pre-wrap;overflow-wrap:anywhere}
+ol{list-style:none;margin:28px 0 0;padding:0;counter-reset:n}ol li{counter-increment:n;display:grid;grid-template-columns:56px minmax(0,1fr);padding:20px 0;border-top:1px solid var(--line)}ol li::before{content:counter(n);font:900 44px/1 "Big Shoulders Display",Impact,sans-serif;color:var(--green)}
+.k{white-space:nowrap}code{font:.92em "JetBrains Mono",Consolas,monospace;background:light-dark(#EADFCB,#33383E);border-radius:5px;padding:2px 6px;overflow-wrap:anywhere}
+.know{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:26px 48px;margin-top:26px}
+.who{max-width:1120px;margin:0 auto clamp(24px,4vw,44px);display:flex;flex-wrap:wrap;align-items:center;gap:6px 20px;font-size:16px}.who b{margin-right:auto;font-size:18px}.who a{font-weight:700;padding:10px 0}.ic{width:22px;height:22px;flex:none}.who a{display:inline-flex;align-items:center;gap:8px;text-decoration:none}.who a:hover{text-decoration:underline}.btns a{display:flex;align-items:center;gap:14px}.btns .ic{width:36px;height:36px;color:var(--yel)}fieldset{border:0;padding:0;margin:0 0 18px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}legend{font-weight:700;padding:0;margin-bottom:6px}.eng{display:flex;align-items:center;gap:10px;margin:0;border:2px solid var(--line);border-radius:10px;padding:10px 12px;min-height:52px;cursor:pointer;background:var(--bg)}.eng:has(:checked){border-color:var(--yel);box-shadow:0 0 0 2px var(--yel)}.eng:has(:focus-visible){outline:3px solid #2F6090;outline-offset:3px}.eng input{position:absolute;width:1px;height:1px;min-height:0;opacity:0;margin:0}.eng svg{width:28px;height:28px;flex:none}.cx{font-size:15px;color:var(--soft);margin-bottom:18px}.logo svg{display:block;width:48px;height:48px}
+.end{background:var(--yel);color:var(--dark)}.end p{margin-top:12px}.follow{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px 56px;align-items:center}.btns{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.btns a{background:var(--dark);color:#FFFDF8;border-radius:12px;padding:18px 20px;text-decoration:none}.btns b,.btns span{display:block}.btns b{font-size:20px}.btns span{font-size:15px;color:#D5D9DC;overflow-wrap:anywhere}.end .note{font-size:14px;margin-top:36px;max-width:none}
+@media(max-width:820px){.top .in,.two{grid-template-columns:minmax(0,1fr)}.say{padding-bottom:0}.need{grid-template-columns:repeat(2,minmax(0,1fr))}.follow{grid-template-columns:minmax(0,1fr)}.phone{max-width:360px}}
+@media(max-width:560px){.need,.know{grid-template-columns:minmax(0,1fr)}ol li{grid-template-columns:44px minmax(0,1fr)}}
+body,button,input,textarea,select,.go{font-family:Barlow,"Segoe UI",Roboto,sans-serif}body{font-size:18px;font-weight:500;line-height:1.5}p{text-wrap:pretty}h3{font-size:20px}.need p,.know p,.steps p{font-size:17px}.phone{font-family:Roboto,"Segoe UI",sans-serif;font-weight:400}.who b{font-size:20px}.who a{font-size:18px}.join{display:grid;gap:12px}.join a{display:flex;align-items:center;gap:14px;min-height:64px;padding:0 22px;border-radius:12px;background:var(--dark);color:#FFFDF8;font-size:20px;font-weight:700;text-decoration:none;transition:background .2s}.join a:hover{background:#33383E}.join .ic{width:28px;height:28px;color:var(--yel)}.legal{font-size:15px}.legal a{white-space:nowrap}@media(max-width:560px){.who{flex-wrap:nowrap;gap:4px 14px}.who a:not([href="/"]){font-size:0;gap:0;padding:11px}.who .ic{width:26px;height:26px}}.legal{margin-top:14px!important;max-width:none!important}.su .glass{background:#EDF5FC;color:#14233A;padding:34px 24px 30px;text-align:center;display:grid;justify-items:center}.su p{margin:0}.su .gun{font-size:17px}.su .lit{font-size:46px;font-weight:700;line-height:1.15}.su .bar2{font-size:15px;color:#4C5E76}
+.cup{position:relative;width:62%;height:190px;margin:20px 0 22px;background:#fff;clip-path:polygon(0 0,100% 0,89% 100%,11% 100%)}.water{position:absolute;inset:auto 0 0;background:#338BF5;transition:height .5s}@media(prefers-reduced-motion:reduce){.water{transition:none}}
+.su button{width:100%;border-radius:28px;background:#1B6FDB;color:#fff;font-size:17px}
+</style></head><body>
+<header class="band top"><nav class="who"><span class="logo"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400"><rect width="400" height="400" fill="#FFC21A"/><g transform="translate(-26 -31) scale(1.13)"><clipPath id="p"><path d="M200 62C280 62 318 110 318 180L308 268Q303 302 272 318L226 340Q200 351 174 340L128 318Q97 302 92 268L82 180C82 110 120 62 200 62Z"/></clipPath><g clip-path="url(#p)"><rect width="400" height="400" fill="#1F2226"/><path d="M236 0L222 150H400V0Z" fill="#8D949C"/><path d="M0 232L150 232L176 400H0Z" fill="#0F5B46"/><path d="M176 400L158 240H400V400Z" fill="#4A525B"/><circle cx="234.0" cy="50.0" r="10" fill="#FF5A1F" stroke="#C93C0B" stroke-width="2.5"/><circle cx="233.0" cy="59.6" r="10" fill="#FF5A1F" stroke="#C93C0B" stroke-width="2.5"/><circle cx="232.0" cy="69.2" r="10" fill="#FF5A1F" stroke="#C93C0B" stroke-width="2.5"/><circle cx="231.0" cy="78.8" r="10" fill="#FF5A1F" stroke="#C93C0B" stroke-width="2.5"/><circle cx="230.0" cy="88.4" r="10" fill="#FF5A1F" stroke="#C93C0B" stroke-width="2.5"/><circle cx="229.0" cy="98.0" r="10" fill="#FF5A1F" stroke="#C93C0B" stroke-width="2.5"/><circle cx="228.0" cy="107.6" r="10" fill="#FF5A1F" stroke="#C93C0B" stroke-width="2.5"/><circle cx="227.0" cy="117.2" r="10" fill="#FF5A1F" stroke="#C93C0B" stroke-width="2.5"/><circle cx="226.0" cy="126.8" r="10" fill="#FF5A1F" stroke="#C93C0B" stroke-width="2.5"/><circle cx="225.0" cy="136.4" r="10" fill="#FF5A1F" stroke="#C93C0B" stroke-width="2.5"/><circle cx="224.0" cy="146.0" r="10" fill="#FF5A1F" stroke="#C93C0B" stroke-width="2.5"/><circle cx="158.0" cy="240.0" r="10" fill="#FF5A1F" stroke="#C93C0B" stroke-width="2.5"/><circle cx="159.6" cy="249.3" r="10" fill="#FF5A1F" stroke="#C93C0B" stroke-width="2.5"/><circle cx="161.2" cy="258.7" r="10" fill="#FF5A1F" stroke="#C93C0B" stroke-width="2.5"/><circle cx="162.8" cy="268.0" r="10" fill="#FF5A1F" stroke="#C93C0B" stroke-width="2.5"/><circle cx="164.3" cy="277.3" r="10" fill="#FF5A1F" stroke="#C93C0B" stroke-width="2.5"/><circle cx="165.9" cy="286.7" r="10" fill="#FF5A1F" stroke="#C93C0B" stroke-width="2.5"/><circle cx="167.5" cy="296.0" r="10" fill="#FF5A1F" stroke="#C93C0B" stroke-width="2.5"/><circle cx="169.1" cy="305.3" r="10" fill="#FF5A1F" stroke="#C93C0B" stroke-width="2.5"/><circle cx="170.7" cy="314.7" r="10" fill="#FF5A1F" stroke="#C93C0B" stroke-width="2.5"/><circle cx="172.3" cy="324.0" r="10" fill="#FF5A1F" stroke="#C93C0B" stroke-width="2.5"/><circle cx="173.8" cy="333.3" r="10" fill="#FF5A1F" stroke="#C93C0B" stroke-width="2.5"/><circle cx="175.4" cy="342.7" r="10" fill="#FF5A1F" stroke="#C93C0B" stroke-width="2.5"/><circle cx="177.0" cy="352.0" r="10" fill="#FF5A1F" stroke="#C93C0B" stroke-width="2.5"/></g><rect x="96" y="130" width="208" height="116" rx="22" fill="#F7F1E5"/><rect x="110" y="144" width="180" height="88" rx="12" fill="#1F2226"/><path d="M163,165.8L138.95,188L163,210.2M212.95,158.4L187.05,217.6M237,165.8L261.05,188L237,210.2" fill="none" stroke="#FFC21A" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"/></g></svg></span><b><a href="/" style="padding:0">Açık Kaynakçı</a></b><a href="https://www.instagram.com/acik.kaynakci/"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2.2"><rect x="2.5" y="2.5" width="19" height="19" rx="5.6"/><circle cx="12" cy="12" r="4.5"/></g><circle cx="17.4" cy="6.6" r="1.4" fill="currentColor"/></svg>Instagram</a><a href="https://www.youtube.com/@acikkaynakci"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M5 4.2h14A4 4 0 0 1 23 8.2v7.6a4 4 0 0 1-4 4H5a4 4 0 0 1-4-4V8.2a4 4 0 0 1 4-4ZM9.7 8.2v7.6L16.3 12Z"/></svg>YouTube</a></nav><div class="in"><div class="say"><h1>Claude telefonuna uygulama yazsın, kursun, denesin</h1>
+<p>Telefonunu Wi-Fi üzerinden bilgisayarına bağla, promptu Claude Code'a yapıştır. Uygulamayı yazar, telefonuna kurar, düğmelere kendisi basıp dener. Kablo ve mağaza gerekmez.</p><a class="go" href="#prompt">Promptu hazırla</a></div>
+<div class="phone su" aria-label="Örnek uygulama: su takibi"><div class="glass"><p class="gun">Bugün</p><p class="lit" id="lit" aria-live="polite">0,75 L</p><p class="bar2" id="say">3 / 8 bardak</p><div class="cup"><div class="water" id="su"></div></div><button type="button" id="ic">Bir bardak içtim</button></div></div></div></header>
+
+<section class="band"><div class="in"><h2>Önce bunlar hazır olsun</h2><div class="need">
+<div><h3>Android telefon</h3><p>Android 11 veya üstü. iPhone'da bu yol çalışmaz.</p></div>
+<div><h3>Aynı Wi-Fi</h3><p>Telefon ve bilgisayar aynı ağda olsun. Bazı iş ve okul ağları cihazların birbirini görmesini engeller.</p></div>
+<div><h3>Claude Code</h3><p>Kendi hesabınla giriş yapılmış olsun. <a href="https://code.claude.com/docs">Kurulum sayfası</a></p></div>
+<div><h3>Android araçları</h3><p>adb, Java ve Android SDK. Eksik olanı Claude söyler, indirmeden önce sana sorar. En kolayı <a href="https://developer.android.com/studio">Android Studio</a>.</p></div></div></div></section>
+
+<section class="band make"><div class="in"><h2>Telefonu bir kez bağla</h2><ol>
+<li><div><h3>Derleme numarasına 7 kez dokun</h3><p>Ayarlar, Telefon hakkında. Samsung'da bir adım daha var: Yazılım bilgileri. Telefon geri sayar, ekran kilidini sorabilir, sonra "Artık bir geliştiricisiniz" der.</p></div></li>
+<li><div><h3>Kablosuz hata ayıklamayı aç</h3><p>Ayarlar içinde yeni gelen Geliştirici seçenekleri'ne gir, Kablosuz hata ayıklama'yı aç. Telefon bu ağ için izin sorar. Yalnız kendi ev ağında izin ver.</p></div></li>
+<li><div><h3>Eşleme kodunu aç</h3><p>Kablosuz hata ayıklama yazısına dokun, sonra Eşleme kodu ile cihaz eşle'yi seç. Ekranda altı haneli kod, IP adresi ve bağlantı noktası görünür. Bu pencere açık kalsın.</p></div></li>
+<li><div><h3>Bilgisayarda eşleştir</h3><p>Terminale <code>adb pair ADRES:PORT</code> yaz, adresin yerine telefondakini koy. Kodu sorunca gir. "Successfully paired" yazısını görünce tamam.</p></div></li>
+<li><div><h3>Bağlandığına bak</h3><p><code>adb devices</code> yaz, telefonun listede görünsün. Görünmüyorsa <code>adb mdns services</code> adresi gösterir, <code>adb connect ADRES:PORT</code> ile bağlan. Bu port eşleme penceresindekinden farklıdır.</p></div></li></ol>
+<p style="margin-top:20px">Eşleştirme bir kez yapılır, sonra aynı ağda telefon kendisi bağlanır. Telefonunu bu bilgisayara daha önce kabloyla bağlayıp hata ayıklama izni verdiysen kod istemeden de bağlanabilir.</p></div></section>
+
+<section class="band" id="prompt"><div class="in"><h2>Promptunu hazırla</h2><div class="two"><div>
+<label for="ad">Uygulamanın adı</label><input id="ad" maxlength="24" value="Su Takibi" autocomplete="off">
+<label for="tip">Örnek fikir</label><select id="tip"></select>
+<label for="fikir">Ne yapsın? İstediğin gibi değiştir</label><textarea id="fikir" maxlength="600"></textarea></div>
+<div class="box"><div class="head"><span id="durum" aria-live="polite">Hazır prompt</span><button id="kopya" type="button">Promptu kopyala</button></div><pre id="metin" tabindex="0">Bu boş klasörde bana gerçek bir Android uygulaması yap, telefonuma Wi-Fi üzerinden kur ve kendin dene. Kablo, mağaza ve Expo Go kullanma.
+
+UYGULAMAM
+- Adı: {{AD}}
+- Ne yapsın: {{FIKIR}}
+
+ÖNCE BAK
+1. Bilgisayarda adb (37 veya üstü), JDK 17 veya üstü ve Android SDK var mı? Eksik varsa neyi, hangi resmî adresten ve ne kadar yer kaplayacağını yaz, onayımı bekle. Lisansları ben okuyup kabul ederim.
+2. `adb devices` ile telefona bak. Görünmüyorsa `adb mdns services` çalıştır, `_adb-tls-connect` satırı varsa oradaki adrese `adb connect` ile bağlan. Bağlantı noktası değişebilir, eskisini ezberleme.
+3. Hiç bulunmuyorsa bana eşleştirmeyi anlat: Geliştirici seçenekleri, Kablosuz hata ayıklama, Eşleme kodu ile cihaz eşle. `adb pair ADRES:PORT` komutunu kendi terminalimde ben çalıştırayım, kodu sohbete yazmayayım.
+4. Birden fazla cihaz varsa hangisi olduğunu sor, sonra hep `adb -s` ile o cihazı kullan.
+
+NASIL YAP
+- Yerel Android, Java, harici kütüphane yok. Paket adı `com.ornek.` ile başlasın, minSdk 26 olsun.
+- Veri telefonda kalsın, uygulama internet izni istemesin.
+- Tek ve sade bir ekran: büyük yazılar, rahat basılan düğmeler, Türkçe metin. Yazılar durum çubuğunun ve alt gezinme çubuğunun altında kalmasın.
+- Hesap yapan kısmı ayrı bir sınıfa koy ve küçük testlerini yaz. Sınırları da dene: sıfır, tam hedef, hedefin bir fazlası.
+- `assembleDebug` ile derle, `adb install -r` ile kur.
+
+KENDİN DENE
+- Uygulamayı aç, ekran görüntüsü al (`adb exec-out screencap -p`) ve bak. Düğmelerin yerini `uiautomator dump` ile bul, tahminle dokunma.
+- Her dokunuştan önce öndeki uygulamanın bizimki olduğunu kontrol et. Değilse dur. Başka uygulamayı, bildirimleri ve telefon ayarlarını açma.
+- Her düğmeyi dene, sınırları dene, uygulamayı kapatıp aç ve verinin durduğuna bak. Çökme kaydına da bak.
+- Hata bulursan düzelt, yeniden kur, aynı adımı yeniden dene. Neyi denediğini ve ne bulduğunu kısaca yaz. Denemediğin şeye denedim deme.
+- İşin bitince ekran görüntülerini sil.
+
+SONRA
+- Değişiklik istersem aynı uygulamanın üstüne kur, uygulamayı silme, verim kaybolmasın.
+- Bitince bana Kablosuz hata ayıklamayı kapatmamı hatırlat.</pre></div></div>
+<p style="margin-top:22px">Boş bir klasör aç, içinde terminali başlat, <code>claude</code> yaz ve promptu yapıştır. Dosya yazmak ve komut çalıştırmak için izin ister, okuyup onayla. Sonra beğenmediğini söyle: "Koyu tema yap", "Düğmeyi büyüt".</p></div></section>
+
+<section class="band make"><div class="in"><h2>Bilmen gerekenler</h2><div class="know">
+<div><h3>İlk kurulum daha uzun sürer</h3><p>Videodaki "yaklaşık bir dakika" küçük bir değişiklik içindir. İlk uygulamada araçların inmesi ve kodun yazılması eklenir.</p></div>
+<div><h3>Ekranda ne varsa Claude görür</h3><p>Denerken ekran görüntüsü alır. Başlamadan özel bir şeyi kapat, o sırada bildirim gelebileceğini unutma.</p></div>
+<div><h3>İşin bitince kapat</h3><p>Kablosuz hata ayıklama açıkken eşleştirdiğin bilgisayar telefona uygulama kurabilir. İşin bitince kapat, ortak ağlarda hiç açma.</p></div>
+<div><h3>Eşleştirmeyi silebilirsin</h3><p>Kablosuz hata ayıklama sayfasında, Eşlenen cihazlar altında bilgisayarını seç ve unut.</p></div>
+<div><h3>Uygulama yalnız sende</h3><p>Bu bir deneme sürümüdür. Mağazaya koymak ya da başkalarına dağıtmak için ayrıca imzalamak gerekir.</p></div>
+<div><h3>Plan sınırından harcar</h3><p>Yazma ve deneme Claude planının kullanım hakkından düşer.</p></div></div></div></section>
+
+<section class="band"><div class="in"><h2>Takılırsan</h2><div class="know">
+<div><h3>Telefon listede yok</h3><p>İkisinin de aynı Wi-Fi'da olduğuna bak. Kablosuz hata ayıklamayı kapatıp aç, port değişir. Misafir ağında çalışmayabilir.</p></div>
+<div><h3>Eşleştirme olmuyor</h3><p>Pencere kapanınca kod da değişir. Yenisini aç ve ekrandaki yeni port ile dene. <code>adb version</code> eskiyse platform araçlarını güncelle.</p></div>
+<div><h3>Kurulum bekliyor</h3><p>Telefonda Google Play Protect sorusu açılmış olabilir. Okuyup kararı kendin ver.</p></div>
+<div><h3>Başka bir hata</h3><p>Hata yazısını aynı klasörde Claude Code'a yapıştır. Resmî anlatım: <a href="https://developer.android.com/tools/adb">Android adb sayfası</a></p></div></div></div></section>
+
+<footer class="band end"><div class="in"><div class="follow"><div><h2>Yenisi çıkınca kaçırma</h2><p>Açık Kaynakçı'da ücretsiz araçları, Claude ve Codex yeniliklerini kısa videolarla anlatıyoruz. İlk ne yaptırırdın, yoruma yaz.</p></div>
+<div class="join"><a href="https://www.instagram.com/acik.kaynakci/"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2.2"><rect x="2.5" y="2.5" width="19" height="19" rx="5.6"/><circle cx="12" cy="12" r="4.5"/></g><circle cx="17.4" cy="6.6" r="1.4" fill="currentColor"/></svg>Instagram'da takip et</a><a href="https://www.youtube.com/@acikkaynakci"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M5 4.2h14A4 4 0 0 1 23 8.2v7.6a4 4 0 0 1-4 4H5a4 4 0 0 1-4-4V8.2a4 4 0 0 1 4-4ZM9.7 8.2v7.6L16.3 12Z"/></svg>YouTube'da abone ol</a></div></div>
+<p class="note">Bu rehber bağımsızdır, Google, Samsung ve Anthropic ile bağı yoktur. Kurulum, deneme ve düzeltme Aralık 2026'da Windows'ta ve bir Samsung telefonda Wi-Fi üzerinden denendi. Eşleştirme adımları Android'in resmî belgesine göre yazıldı. Mac ve Linux'ta denenmedi.</p><p class="legal">Çerez ve izleme yok. Site GitHub Pages üzerinde durur, GitHub güvenlik için ziyaretçinin IP adresini kaydeder (<a href="https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement">GitHub gizlilik bildirimi</a>). <a href="https://sites.google.com/view/acikkaynakci">Impressum</a></p></div></footer>
+
+<script>{
+const $=i=>document.getElementById(i),raw=$('metin').textContent;
+const T=[['Su takibi','Su Takibi','Günde 8 bardak hedefim var. Her bardakta düğmeye basayım, bardak resmi dolsun, kaç litre içtiğim büyük yazsın. Yanlış basınca geri alayım, ertesi gün sıfırlansın.'],
+['Alışveriş listesi','Alışveriş Listesi','Alacaklarımı yazayım, alınca üstünü çizeyim, tek dokunuşla alınanları temizleyeyim. Kaç şey kaldığı yukarıda büyük yazsın.'],
+['Çalışma sayacı','Çalışma Sayacı','25 dakika çalışma, 5 dakika mola sayan bir sayaç olsun. Bugün kaç tur bitirdiğimi göstersin.'],
+['Hesap bölüşme','Hesap Bölüş','Toplam tutarı ve kişi sayısını yazayım, kişi başı ne düştüğünü göstersin. İstersem bahşiş yüzdesi ekleyeyim.']];
+$('tip').innerHTML=T.map((t,i)=>`<option value="${i}">${t[0]}</option>`).join('');$('fikir').value=T[0][2];
+const draw=()=>{const c=(v,d)=>v.replace(/\s+/g,' ').trim()||d;$('metin').textContent=raw.replaceAll('{{AD}}',()=>c($('ad').value,T[0][1])).replaceAll('{{FIKIR}}',()=>c($('fikir').value,T[0][2]))};
+$('tip').addEventListener('change',()=>{const t=T[$('tip').value];$('ad').value=t[1];$('fikir').value=t[2];draw()});['ad','fikir'].forEach(i=>$(i).addEventListener('input',draw));
+$('kopya').addEventListener('click',async()=>{let ok=true;try{await navigator.clipboard.writeText($('metin').textContent)}catch{ok=false;const s=getSelection(),r=document.createRange();r.selectNodeContents($('metin'));s.removeAllRanges();s.addRange(r)}
+$('durum').textContent=ok?'Kopyalandı':'Metin seçildi, Ctrl+C ile kopyala';setTimeout(()=>$('durum').textContent='Hazır prompt',4000)});
+let n=3;const cup=()=>{$('lit').textContent=(n*.25).toFixed(2).replace('.',',')+' L';$('say').textContent=n+' / 8 bardak';$('su').style.height=n/8*100+'%'};$('ic').addEventListener('click',()=>{n=n>=8?0:n+1;cup()});cup();
+draw()}</script>
+</body></html>
