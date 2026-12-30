@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Claude Code'da az bilinen 5 komut</title><meta name="description" content="/focus, /btw, /rewind, /goal ve /insights: ne işe yarar, neden kullanılır, adım adım nasıl yapılır."><meta property="og:title" content="Claude Code'da az bilinen 5 komut"><meta property="og:description" content="/focus, /btw, /rewind, /goal ve /insights: ne işe yarar, neden kullanılır, adım adım nasıl yapılır."><meta property="og:image" content="https://acikkaynakci.github.io/assets/logo.png"><meta property="og:url" content="https://acikkaynakci.github.io/claude-komutlari/"><link rel="icon" href="/assets/logo.png"><style>@font-face{font-family:Barlow;font-weight:500;font-display:swap;src:url(/assets/barlow-latin-500.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+2000-206F,U+20AC}@font-face{font-family:Barlow;font-weight:500;font-display:swap;src:url(/assets/barlow-latin-ext-500.woff2) format("woff2");unicode-range:U+0100-0130,U+0132-024F,U+1E00-1EFF}@font-face{font-family:Barlow;font-weight:700;font-display:swap;src:url(/assets/barlow-latin-700.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+2000-206F,U+20AC}@font-face{font-family:Barlow;font-weight:700;font-display:swap;src:url(/assets/barlow-latin-ext-700.woff2) format("woff2");unicode-range:U+0100-0130,U+0132-024F,U+1E00-1EFF}@font-face{font-family:"Big Shoulders Display";font-weight:900;font-display:swap;src:url(/assets/bsd-latin-900.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+2000-206F,U+20AC}@font-face{font-family:"Big Shoulders Display";font-weight:900;font-display:swap;src:url(/assets/bsd-latin-ext-900.woff2) format("woff2");unicode-range:U+0100-0130,U+0132-024F,U+1E00-1EFF}
+:root{color-scheme:light dark;--bg:light-dark(#F7F1E5,#1B1E22);--ink:light-dark(#1F2226,#F4EBDD);--soft:light-dark(#4A525B,#B9BFC5);--sheet:light-dark(#FFFDF8,#272B30);--line:light-dark(#DCD0BA,#3D434A);--yel:#FFC21A;--dark:#1F2226;--green:light-dark(#0F5B46,#5FC9A6)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}html{scroll-padding-top:24px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Inter,Arial,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(32px,5vw,68px);padding-inline:max(5vw,16px)}.in{max-width:1120px;margin:auto}
+h1,h2{font-family:"Big Shoulders Display","Arial Narrow",Impact,sans-serif;font-weight:900;line-height:1.05;margin:0;text-wrap:balance}
+h1{font-size:clamp(42px,6.4vw,68px)}h2{font-size:clamp(32px,4vw,44px)}h3{font-size:19px;line-height:1.3;margin:0 0 4px}
+p{margin:0;max-width:66ch}a{color:inherit}
+.top{background:var(--yel);color:var(--dark);padding-bottom:0}
+.top .in{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(24px,5vw,72px);align-items:end}
+.say{padding-bottom:clamp(32px,5vw,68px)}.say p{font-size:19px;margin:18px 0 26px}
+.go,button{display:inline-block;border:0;border-radius:10px;background:var(--dark);color:#FFFDF8;font:700 17px/1.2 Inter,Arial,sans-serif;padding:15px 22px;min-height:48px;text-decoration:none;cursor:pointer}
+:focus-visible{outline:3px solid #2F6090;outline-offset:3px}
+.phone{background:#0B0D0F;color:#F7F8FA;border-radius:40px 40px 0 0;padding:12px 12px 0;box-shadow:inset 0 0 0 2px #596067;font-family:Roboto,Arial,sans-serif;width:100%;max-width:400px;justify-self:center}
+.glass{background:#0A1014;border-radius:30px 30px 0 0;overflow:hidden;padding-bottom:26px}
+.bar{display:flex;gap:12px;align-items:center;padding:18px 18px 12px;border-bottom:1px solid #1C2327}.bar i{flex:none;width:40px;height:40px;border-radius:50%;background:linear-gradient(#E48A8E 0 45%,#5A5A86 45% 65%,#1B3D45 65%)}
+.bar b{display:block;font-weight:500;font-size:18px;line-height:1.25}.bar span{font-size:14px;color:#C8CFCF}
+.chat{display:grid;gap:8px;padding:14px 14px 0}.m{border-radius:15px;padding:7px 12px 9px;font-size:16px;line-height:1.4;max-width:86%;position:relative;overflow-wrap:anywhere}
+.me{background:#144D37;justify-self:end}.ai{background:#20272B;justify-self:start}.ai b{display:block;color:#FF8F6B;font-size:14px;font-weight:500}.link{color:#5CC8F2}
+.r{position:absolute;right:10px;bottom:-14px;background:#20272B;border:2px solid #0A1014;border-radius:20px;padding:0 6px;font-size:14px;line-height:22px}.gap{margin-bottom:12px}
+.need{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px 32px;margin-top:24px}.need p,.know p,.steps p{color:var(--soft);font-size:16px}
+.make{background:var(--sheet);border-block:1px solid var(--line)}.two{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(24px,4vw,56px);margin-top:26px}
+label{display:block;font-weight:700;margin:0 0 6px}input,textarea,select{width:100%;font:16px/1.45 Inter,Arial,sans-serif;color:var(--ink);background:var(--bg);border:2px solid var(--line);border-radius:10px;padding:11px 13px;min-height:48px;margin-bottom:18px}textarea{min-height:132px;resize:vertical}
+.box{border-radius:14px;overflow:hidden;background:#1F2226;color:#F4EBDD}.head{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;padding:12px 12px 12px 18px;background:#2B2F34;font-weight:700}
+.head button{background:var(--yel);color:var(--dark)}pre{margin:0;padding:18px;max-height:440px;overflow:auto;font:14px/1.6 "JetBrains Mono",Consolas,monospace;white-space:pre-wrap;overflow-wrap:anywhere}
+ol{list-style:none;margin:28px 0 0;padding:0;counter-reset:n}ol li{counter-increment:n;display:grid;grid-template-columns:56px minmax(0,1fr);padding:20px 0;border-top:1px solid var(--line)}ol li::before{content:counter(n);font:900 44px/1 "Big Shoulders Display",Impact,sans-serif;color:var(--green)}
+.k{white-space:nowrap}code{font:.92em "JetBrains Mono",Consolas,monospace;background:light-dark(#EADFCB,#33383E);border-radius:5px;padding:2px 6px;overflow-wrap:anywhere}
+.know{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:26px 48px;margin-top:26px}
+.who{max-width:1120px;margin:0 auto clamp(24px,4vw,44px);display:flex;flex-wrap:wrap;align-items:center;gap:6px 20px;font-size:16px}.who b{margin-right:auto;font-size:18px}.who a{font-weight:700;padding:10px 0}.ic{width:22px;height:22px;flex:none}.who a{display:inline-flex;align-items:center;gap:8px;text-decoration:none}.who a:hover{text-decoration:underline}.btns a{display:flex;align-items:center;gap:14px}.btns .ic{width:36px;height:36px;color:var(--yel)}fieldset{border:0;padding:0;margin:0 0 18px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}legend{font-weight:700;padding:0;margin-bottom:6px}.eng{display:flex;align-items:center;gap:10px;margin:0;border:2px solid var(--line);border-radius:10px;padding:10px 12px;min-height:52px;cursor:pointer;background:var(--bg)}.eng:has(:checked){border-color:var(--yel);box-shadow:0 0 0 2px var(--yel)}.eng:has(:focus-visible){outline:3px solid #2F6090;outline-offset:3px}.eng input{position:absolute;width:1px;height:1px;min-height:0;opacity:0;margin:0}.eng svg{width:28px;height:28px;flex:none}.cx{font-size:15px;color:var(--soft);margin-bottom:18px}.logo svg{display:block;width:48px;height:48px}
+.end{background:var(--yel);color:var(--dark)}.end p{margin-top:12px}.follow{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px 56px;align-items:center}.btns{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.btns a{background:var(--dark);color:#FFFDF8;border-radius:12px;padding:18px 20px;text-decoration:none}.btns b,.btns span{display:block}.btns b{font-size:20px}.btns span{font-size:15px;color:#D5D9DC;overflow-wrap:anywhere}.end .note{font-size:14px;margin-top:36px;max-width:none}
+@media(max-width:820px){.top .in,.two{grid-template-columns:minmax(0,1fr)}.say{padding-bottom:0}.need{grid-template-columns:repeat(2,minmax(0,1fr))}.follow{grid-template-columns:minmax(0,1fr)}.phone{max-width:360px}}
+@media(max-width:560px){.need,.know{grid-template-columns:minmax(0,1fr)}ol li{grid-template-columns:44px minmax(0,1fr)}}
+body,button,input,textarea,select,.go{font-family:Barlow,"Segoe UI",Roboto,sans-serif}body{font-size:18px;font-weight:500;line-height:1.5}p{text-wrap:pretty}h3{font-size:20px}.need p,.know p,.steps p{font-size:17px}.phone{font-family:Roboto,"Segoe UI",sans-serif;font-weight:400}.who b{font-size:20px}.who a{font-size:18px}.join{display:grid;gap:12px}.join a{display:flex;align-items:center;gap:14px;min-height:64px;padding:0 22px;border-radius:12px;background:var(--dark);color:#FFFDF8;font-size:20px;font-weight:700;text-decoration:none;transition:background .2s}.join a:hover{background:#33383E}.join .ic{width:28px;height:28px;color:var(--yel)}.legal{font-size:15px}.legal a{white-space:nowrap}@media(max-width:560px){.who{flex-wrap:nowrap;gap:4px 14px}.who a:not([href="/"]){font-size:0;gap:0;padding:11px}.who .ic{width:26px;height:26px}}.legal{margin-top:14px!important;max-width:none!important}.band{overflow-wrap:anywhere}
+.who a,button,.go{min-height:44px}
+:focus-visible{outline:3px solid #1667c9;outline-offset:3px;box-shadow:0 0 0 3px white}
+.box pre:focus-visible{outline-color:var(--yel);outline-offset:-4px}
+.top .in{align-items:center}
+.terminal{
+  width:100%;max-width:480px;justify-self:center;align-self:end;
+  background:#171b20;color:#fffdf8;border-radius:18px 18px 0 0;
+  padding:0 20px 20px;font:15px/1.55 Consolas,monospace
+}
+.window{display:flex;align-items:center;gap:12px;margin:0 -20px;padding:13px 20px;background:#30353c;border-radius:18px 18px 0 0}
+.window i{width:9px;height:9px;margin-right:28px;background:#ff998b;border-radius:50%;box-shadow:14px 0 var(--yel),28px 0 #7cd7ac}
+.window strong{margin-left:auto;color:var(--yel)}
+.screen{padding:18px 0;min-height:16em}
+.screen div{margin:14px 0;color:#bdc6cf}
+.screen del,.screen ins{text-decoration:none}
+.screen del{color:#ffa99b}
+.screen ins,.screen b{color:#85e6bb}
+.terminal button{width:100%;color:var(--yel);border:1px solid #737b86}
+.terminal button:hover,.head button:hover{background:#ffde82;color:var(--dark)}
+.index{margin-top:24px;border-bottom:1px solid var(--line)}
+.index a{display:grid;grid-template-columns: minmax(10ch,24%) 1fr auto;align-items:center;gap:16px;padding:14px 12px;border-top:1px solid var(--line);text-decoration:none}
+.index strong,.cmd h2{color:var(--green);font-family:Consolas,monospace}
+.index strong{font-size:1.2em}
+.index a::after{content:"↓";font-size:22px}
+.index a:hover,.index a:focus-visible{background:var(--bg)}
+.cmd h2{letter-spacing:-.045em}
+.cmd p+h3,.night p+p{margin-top:20px}
+.cmd ol{margin:12px 0}
+.cmd li{grid-template-columns:38px 1fr;padding:12px 0}
+.cmd li::before{font-size:28px}
+samp{font-size:.92em;font-weight:700}
+.tip{max-width:none;margin-top:24px;border-left:5px solid var(--yel);padding-left:14px;color:var(--soft)}
+.tip b{color:var(--ink)}
+.choices{margin-top:32px}
+.cmd dl{display:grid;grid-template-columns:2fr 3fr;margin:14px 0}
+.cmd dt,.cmd dd{margin:0;border-top:1px solid var(--line);padding:10px 12px 10px 0}
+.cmd dt{font-weight:700}
+.night p{max-width:80ch}
+.examples{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:12px}
+.head button{padding:12px 16px}
+.box pre{font-size:16px;max-height:none}
+@media(max-width:980px){.examples{grid-template-columns:1fr}}
+@media(max-width:640px){
+  .terminal{font-size:14px;padding-inline:14px}
+  .window{margin-inline:-14px;padding-inline:14px}
+  .index a{grid-template-columns:10ch 1fr auto;gap:8px;padding:10px 0;font-size:16px;line-height:1.3}
+  .index strong{font-size:16px}
+  .cmd dl{display:block}
+  .cmd dt{padding-bottom:0}
+  .cmd dd{border:0;padding-top:2px}
+  .legal a{white-space:normal}
+}
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .band *{transition:none;animation:none}
+}
+</style></head><body>
+<header class="band top"><nav class="who"><span class="logo"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400"><rect width="400" height="400" fill="#FFC21A"/><g transform="translate(-26 -31) scale(1.13)"><clipPath id="p"><path d="M200 62C280 62 318 110 318 180L308 268Q303 302 272 318L226 340Q200 351 174 340L128 318Q97 302 92 268L82 180C82 110 120 62 200 62Z"/></clipPath><g clip-path="url(#p)"><rect width="400" height="400" fill="#1F2226"/><path d="M236 0L222 150H400V0Z" fill="#8D949C"/><path d="M0 232L150 232L176 400H0Z" fill="#0F5B46"/><path d="M176 400L158 240H400V400Z" fill="#4A525B"/><circle cx="234.0" cy="50.0" r="10" fill="#FF5A1F" stroke="#C93C0B" stroke-width="2.5"/><circle cx="233.0" cy="59.6" r="10" fill="#FF5A1F" stroke="#C93C0B" stroke-width="2.5"/><circle cx="232.0" cy="69.2" r="10" fill="#FF5A1F" stroke="#C93C0B" stroke-width="2.5"/><circle cx="231.0" cy="78.8" r="10" fill="#FF5A1F" stroke="#C93C0B" stroke-width="2.5"/><circle cx="230.0" cy="88.4" r="10" fill="#FF5A1F" stroke="#C93C0B" stroke-width="2.5"/><circle cx="229.0" cy="98.0" r="10" fill="#FF5A1F" stroke="#C93C0B" stroke-width="2.5"/><circle cx="228.0" cy="107.6" r="10" fill="#FF5A1F" stroke="#C93C0B" stroke-width="2.5"/><circle cx="227.0" cy="117.2" r="10" fill="#FF5A1F" stroke="#C93C0B" stroke-width="2.5"/><circle cx="226.0" cy="126.8" r="10" fill="#FF5A1F" stroke="#C93C0B" stroke-width="2.5"/><circle cx="225.0" cy="136.4" r="10" fill="#FF5A1F" stroke="#C93C0B" stroke-width="2.5"/><circle cx="224.0" cy="146.0" r="10" fill="#FF5A1F" stroke="#C93C0B" stroke-width="2.5"/><circle cx="158.0" cy="240.0" r="10" fill="#FF5A1F" stroke="#C93C0B" stroke-width="2.5"/><circle cx="159.6" cy="249.3" r="10" fill="#FF5A1F" stroke="#C93C0B" stroke-width="2.5"/><circle cx="161.2" cy="258.7" r="10" fill="#FF5A1F" stroke="#C93C0B" stroke-width="2.5"/><circle cx="162.8" cy="268.0" r="10" fill="#FF5A1F" stroke="#C93C0B" stroke-width="2.5"/><circle cx="164.3" cy="277.3" r="10" fill="#FF5A1F" stroke="#C93C0B" stroke-width="2.5"/><circle cx="165.9" cy="286.7" r="10" fill="#FF5A1F" stroke="#C93C0B" stroke-width="2.5"/><circle cx="167.5" cy="296.0" r="10" fill="#FF5A1F" stroke="#C93C0B" stroke-width="2.5"/><circle cx="169.1" cy="305.3" r="10" fill="#FF5A1F" stroke="#C93C0B" stroke-width="2.5"/><circle cx="170.7" cy="314.7" r="10" fill="#FF5A1F" stroke="#C93C0B" stroke-width="2.5"/><circle cx="172.3" cy="324.0" r="10" fill="#FF5A1F" stroke="#C93C0B" stroke-width="2.5"/><circle cx="173.8" cy="333.3" r="10" fill="#FF5A1F" stroke="#C93C0B" stroke-width="2.5"/><circle cx="175.4" cy="342.7" r="10" fill="#FF5A1F" stroke="#C93C0B" stroke-width="2.5"/><circle cx="177.0" cy="352.0" r="10" fill="#FF5A1F" stroke="#C93C0B" stroke-width="2.5"/></g><rect x="96" y="130" width="208" height="116" rx="22" fill="#F7F1E5"/><rect x="110" y="144" width="180" height="88" rx="12" fill="#1F2226"/><path d="M163,165.8L138.95,188L163,210.2M212.95,158.4L187.05,217.6M237,165.8L261.05,188L237,210.2" fill="none" stroke="#FFC21A" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"/></g></svg></span><b><a href="/" style="padding:0">Açık Kaynakçı</a></b><a href="https://www.instagram.com/acik.kaynakci/"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2.2"><rect x="2.5" y="2.5" width="19" height="19" rx="5.6"/><circle cx="12" cy="12" r="4.5"/></g><circle cx="17.4" cy="6.6" r="1.4" fill="currentColor"/></svg>Instagram</a><a href="https://www.youtube.com/@acikkaynakci"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M5 4.2h14A4 4 0 0 1 23 8.2v7.6a4 4 0 0 1-4 4H5a4 4 0 0 1-4-4V8.2a4 4 0 0 1 4-4ZM9.7 8.2v7.6L16.3 12Z"/></svg>YouTube</a></nav>
+  <div class="in">
+    <div class="say">
+      <h1>Claude Code'da az bilinen 5 komut</h1>
+      <p>Kodları gizle, araya soru sıkıştır, bozulanı geri al. Hedefi ver, Claude sen uyurken çalışsın.</p>
+      <a class="go" href="#liste">5 komutu gör ↓</a>
+    </div>
+    <div class="terminal" role="group" aria-label="Köşe Kahve örneği">
+      <div class="window"><i aria-hidden="true"></i>Köşe Kahve <strong id="view" aria-live="polite">Önce</strong></div>
+      <div class="screen" id="screen">
+        <p>❯ Düğmeyi yeşil yapıp biraz büyüt.</p>
+        <div id="detail">● Update(index.html)<br><del>- button { padding: 8px; }</del><br><ins>+ button { padding: 16px 32px;<br>+ background: #2e7d32; }</ins></div>
+        <div id="summary" hidden>Edited 1 file <ins>+2</ins> <del>-1</del></div>
+        <p>● Düğmeyi büyüttüm.<br><b>Yeşil biraz daha açık olsun mu?</b></p>
+      </div>
+      <button type="button" id="switch" aria-controls="screen">/focus aç</button>
+    </div>
+  </div>
+</header>
+
+<main>
+<section class="band"><div class="in">
+  <h2>Önce</h2>
+  <div class="need">
+    <div><h3>1. Klasörü aç</h3><p>Terminalde projenin klasörünü aç.</p></div>
+    <div><h3>2. Claude Code'u başlat</h3><p><code>claude</code> yazıp Enter'a bas.</p></div>
+    <div><h3>3. Komutu yaz</h3><p><code>❯</code> işaretinin yanına komutu başındaki eğik çizgiyle yaz.</p></div>
+    <div><h3>4. Enter'a bas</h3><p>İlk denemeyi <code>/focus</code> ile yapabilirsin.</p></div>
+  </div>
+</div></section>
+
+<section class="band make" id="liste"><div class="in">
+  <h2>5 komut tek bakışta</h2>
+  <nav class="index" aria-label="Komutlar">
+    <a href="#focus"><strong>/focus</strong><span>Kodları gizle, cevabı gör.</span></a>
+    <a href="#btw"><strong>/btw</strong><span>İşi bölmeden soru sor.</span></a>
+    <a href="#rewind"><strong>/rewind</strong><span>Eski hâline dön.</span></a>
+    <a href="#goal"><strong>/goal</strong><span>Hedefi ver, Claude devam etsin.</span></a>
+    <a href="#insights"><strong>/insights</strong><span>Nerede takıldığını gör.</span></a>
+  </nav>
+</div></section>
+
+<section class="band cmd" id="focus"><div class="in">
+  <h2>/focus</h2>
+  <div class="two">
+    <div>
+      <h3>Ne işe yarar?</h3><p>Son isteğin, yapılan işin tek satırlık özeti ve Claude'un cevabı ekranda kalır.</p>
+      <h3>Neden kullanırsın?</h3><p>Köşe Kahve'nin sayfasında düğmenin rengini değiştirdin. Claude sana bir şey sordu. Soru kodların arasında kayboldu.</p>
+    </div>
+    <div><h3>Adım adım</h3>
+      <ol>
+        <li><div><code>/focus</code> yazıp Enter'a bas.</div></li>
+        <li><div><samp>Focus view enabled</samp> yazısını görürsün. Kodlar gizlenir. Claude'un sorusu ekranda kalır.</div></li>
+        <li><div>Ayrıntıları geri getirmek için tekrar <code>/focus</code> yaz.</div></li>
+      </ol>
+      <div class="box"><div class="head"><span aria-live="polite">Görünümü değiştir</span><button type="button">Kopyala</button></div><pre tabindex="0">/focus</pre></div>
+    </div>
+  </div>
+  <p class="tip"><b>Bilmen iyi olur.</b> Terminalde tam ekran gerekir. Bu ayar sonraki oturumda da kalır.</p>
+</div></section>
+
+<section class="band make cmd" id="btw"><div class="in">
+  <h2>/btw</h2>
+  <div class="two">
+    <div>
+      <h3>Ne işe yarar?</h3><p>Claude işine devam ederken sorunu ayrı bir pencerede cevaplar. Soru ana sohbete eklenmez.</p>
+      <h3>Neden kullanırsın?</h3><p>Claude menüyü düzenliyor. Kahveciye ne ad verdiğini unuttun. İşin bitmesini beklemeden sorabilirsin.</p>
+    </div>
+    <div><h3>Adım adım</h3>
+      <ol>
+        <li><div><code>/btw</code> yaz, bir boşluk bırakıp sorunu ekle. Enter'a bas.</div></li>
+        <li><div>Açılan pencerede cevabı görürsün. Bu örnekte cevap “Köşe Kahve”.</div></li>
+        <li><div>Esc ile kapat. Son cevabı tekrar görmek için tek başına <code>/btw</code> yaz.</div></li>
+      </ol>
+      <div class="box"><div class="head"><span aria-live="polite">Araya bir soru</span><button type="button">Kopyala</button></div><pre tabindex="0">/btw Kahvecinin adı neydi?</pre></div>
+    </div>
+  </div>
+  <p class="tip"><b>Bilmen iyi olur.</b> Cevap o ana kadar konuşulanlara dayanır. Claude bu soru için yeni dosya açamaz.</p>
+</div></section>
+
+<section class="band cmd" id="rewind"><div class="in">
+  <h2>/rewind</h2>
+  <div class="two">
+    <div>
+      <h3>Ne işe yarar?</h3><p>Seçtiğin mesajı göndermeden önceki hâle dönebilirsin. Dosyaları, sohbeti ya da ikisini birden geri alırsın.</p>
+      <h3>Neden kullanırsın?</h3><p>“Sipariş ver düğmesini biraz büyüt” dedin. Düğme menüyü kapladı. Sohbet kalsın, düğme eski boyuna dönsün istiyorsun.</p>
+    </div>
+    <div><h3>Adım adım</h3>
+      <ol>
+        <li><div><code>/rewind</code> yazıp Enter'a bas. Gönderdiğin mesajlar listelenir.</div></li>
+        <li><div>Ok tuşlarıyla düğmeyi büyütmek istediğin mesaja gel. Enter'a bas.</div></li>
+        <li><div>Dosya listesini kontrol et. Bu örnekte <b>Restore code</b> seçeneğine gel. Enter ile onayla. Vazgeçersen onaylamadan Esc ile geri dön.</div></li>
+      </ol>
+      <div class="box"><div class="head"><span aria-live="polite">Menüyü aç</span><button type="button">Kopyala</button></div><pre tabindex="0">/rewind</pre></div>
+    </div>
+  </div>
+  <h3 class="choices">Menüde hangisini seçeyim?</h3>
+  <dl>
+    <dt>Restore code and conversation</dt><dd>Dosyaları ve sohbeti geri al.</dd>
+    <dt>Restore conversation</dt><dd>Sohbeti geri al. Dosyalar kalsın.</dd>
+    <dt>Restore code</dt><dd>Dosyaları geri al. Sohbet kalsın.</dd>
+    <dt>Summarize from here</dt><dd>Bu noktadan sonrasını özetle.</dd>
+    <dt>Summarize up to here</dt><dd>Bu noktadan öncesini özetle. Sonraki mesajlar kalsın.</dd>
+    <dt>Never mind</dt><dd>Hiçbir şeyi değiştirmeden mesaj listesine dön.</dd>
+  </dl>
+  <p class="tip"><b>Bilmen iyi olur.</b> Dosya bütünüyle geri döner. Sonradan eklediklerini saklamak için önce bir kopyasını al.</p>
+</div></section>
+
+<section class="band make cmd" id="goal"><div class="in">
+  <h2>/goal</h2>
+  <div class="two">
+    <div>
+      <h3>Ne işe yarar?</h3><p>Her turun sonunda bir model hedefe ulaşılıp ulaşılmadığını kontrol eder. İş eksikse Claude yeni bir tura başlar.</p>
+      <h3>Neden kullanırsın?</h3><p>Saat 3 oldu. Köşe Kahve'nin sayfasında hâlâ adres yok. Her adımda “devam et” yazmak yerine sayfada neleri görmek istediğini söyle.</p>
+    </div>
+    <div><h3>Adım adım</h3>
+      <ol>
+        <li><div><code>/goal</code> yazıp yanına hedefini ekle. Enter'a basınca iş başlar. Ekranda <samp>Goal set</samp> yazar.</div></li>
+        <li><div>Durumu görmek için tek başına <code>/goal</code> yaz. İlk kontrolden sonra tur sayısını ve son kararın nedenini görürsün.</div></li>
+        <li><div><samp>Goal achieved</samp> hedefe ulaşıldığını gösterir. Daha erken bitirmek için <code>/goal clear</code> yaz.</div></li>
+      </ol>
+      <div class="box"><div class="head"><span aria-live="polite">İlk hedefin</span><button type="button">Kopyala</button></div><pre tabindex="0">/goal Köşe Kahve'nin ana sayfasına Menü, Saatler ve Adres bölümlerini ekle. Üç başlığı da sayfada bulup göster. Bitmezse 20 turdan sonra dur.</pre></div>
+    </div>
+  </div>
+  <p class="tip"><b>Bilmen iyi olur.</b> Oturumda tek hedef olur. Yeni hedef eskisinin yerini alır.</p>
+</div></section>
+
+<section class="band night"><div class="in">
+  <h2>Gece çalışsın, sabah hazır olsun: 3 ayar</h2>
+  <ol>
+    <li><div><h3>Otomatik izin modunu kontrol et</h3><p><code>/goal</code> izin modunu değiştirmez. Komut satırında Shift+Tab ile modlar arasında geçiş yap. <samp>auto mode on</samp> yazıyorsa hazırsın. Bu modda Claude daha az izin sorar. İşin bitince bir kez daha Shift+Tab'a basıp elle onay moduna dönebilirsin.</p></div></li>
+    <li><div><h3>Oturumu açık bırak</h3><p>Claude Code'u kapatma. Bilgisayarın gece uyku moduna geçmesin.</p></div></li>
+    <li><div><h3>İşin bittiğini nasıl anlayacağını yaz</h3><p>“Siteyi bitir” yerine hangi başlıkların görüneceğini söyle. Claude'dan sonucu kontrol edip göstermesini iste. Kaç tur sonra duracağını da ekle.</p>
+    <p>Sabah site yayında olsun istiyorsan, GitHub'a gönderince kendiliğinden yayınlanan bir proje kullan. Otomatik mod kendi projendeki ana dala göndermeye izin verir. Başka yoldan canlıya çıkışı durdurabilir. O zaman son adımı sabah sen onaylarsın.</p></div></li>
+  </ol>
+  <div class="examples">
+    <div class="box"><div class="head"><span aria-live="polite">Site</span><button type="button">Kopyala</button></div><pre tabindex="0">/goal Köşe Kahve'nin ana sayfasına “Menüye git” düğmesi ekle. Düğmeye basınca Menü bölümü görünmeli. Bunu dene ve sonucu yaz. Yayına alma. Bitmezse 20 turdan sonra dur.</pre></div>
+    <div class="box"><div class="head"><span aria-live="polite">Siteyi bitir ve yayınla</span><button type="button">Kopyala</button></div><pre tabindex="0">/goal Köşe Kahve'nin ana sayfasında Menü, Saatler ve Adres bölümleri olsun. Üçünü de sayfada bulup göster. Hepsi tamamsa değişikliği GitHub'daki ana dala gönder ve gönderildiğini göster. Bitmezse 20 turdan sonra dur.</pre></div>
+    <div class="box"><div class="head"><span aria-live="polite">Küçük uygulama</span><button type="button">Kopyala</button></div><pre tabindex="0">/goal Bir sipariş sayacı yap. Sayaç 0'dan başlasın. İki kez artırıp bir kez azaltınca 1 göstersin. Sıfırla düğmesine basınca 0 olsun. Bu adımları dene ve sonuçları yaz. Bitmezse 20 turdan sonra dur.</pre></div>
+    <div class="box"><div class="head"><span aria-live="polite">Not klasörü</span><button type="button">Kopyala</button></div><pre tabindex="0">/goal Bu klasördeki notları konuya göre tek bir içerik listesinde topla. Asıl notlara dokunma. Her notun listede tam bir kez geçtiğini kontrol et. Not sayısını ve listedeki kayıt sayısını yaz. Bitmezse 20 turdan sonra dur.</pre></div>
+  </div>
+</div></section>
+
+<section class="band make cmd" id="insights"><div class="in">
+  <h2>/insights</h2>
+  <div class="two">
+    <div>
+      <h3>Ne işe yarar?</h3><p>Claude Code bu bilgisayardaki son oturumlarına bakıp bir rapor hazırlar. Hangi projelerde çalıştığını ve nerelerde takıldığını gösterir.</p>
+      <h3>Neden kullanırsın?</h3><p>“Biraz büyüt” deyince düğme yine sayfayı kapladı. Başka hangi isteklerini Claude yanlış anlamış, merak ediyorsun.</p>
+    </div>
+    <div><h3>Adım adım</h3>
+      <ol>
+        <li><div><code>/insights</code> yazıp Enter'a bas.</div></li>
+        <li><div>Hazır olunca <samp>report.html</samp> dosyasını tarayıcıda aç. Raporda takıldığın yerlere ve önerilere bak.</div></li>
+        <li><div>Denemek istediğin bir öneriyi seç. Okumayı bitirince sekmeyi kapat.</div></li>
+      </ol>
+      <div class="box"><div class="head"><span aria-live="polite">Rapor hazırla</span><button type="button">Kopyala</button></div><pre tabindex="0">/insights</pre></div>
+    </div>
+  </div>
+  <p class="tip"><b>Bilmen iyi olur.</b> Raporda bu bilgisayardaki oturumlar yer alır. Bulut oturumlarında çalışmaz.</p>
+</div></section>
+
+<section class="band"><div class="in"><h2>Takılırsan</h2>
+  <div class="know">
+    <div><h3>/focus tam ekran istiyor</h3><p><code>/tui fullscreen</code> yaz. Claude Code yeniden açılınca <code>/focus</code> yaz. Klasik görünüme <code>/tui default</code> ile dönebilirsin.</p></div>
+    <div><h3>Restore code görünmüyor</h3><p>Bu seçenek, o noktada geri alınacak dosya değişikliği varsa çıkar. Sadece Bash komutlarıyla değişen dosyaları Claude Code takip etmez.</p></div>
+    <div><h3>Hedef durdu ama iş yarım kaldı</h3><p><samp>Goal ended by its own stop rule</samp> yazıyorsa belirlediğin sınıra geldin. Altındaki nedeni oku. Devam etmek için yeni bir sınırla hedefi tekrar yaz.</p></div>
+    <div><h3>Raporda oturumlar eksik</h3><p>Çok kısa oturumlar atlanır. Diğer cihazlardaki sohbetler de rapora girmez. Rapordaki sayılar farklıysa parantez içindeki sayı toplamı gösterir.</p></div>
+  </div>
+</div></section>
+</main>
+
+<footer class="band end"><div class="in"><div class="follow">
+  <div><h2>Yenisi çıkınca kaçırma</h2><p>Claude Code'da en sık hangi komutu kullanıyorsun? Yoruma yaz.</p></div>
+  <div class="join"><a href="https://www.instagram.com/acik.kaynakci/"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2.2"><rect x="2.5" y="2.5" width="19" height="19" rx="5.6"/><circle cx="12" cy="12" r="4.5"/></g><circle cx="17.4" cy="6.6" r="1.4" fill="currentColor"/></svg>Instagram'da takip et</a><a href="https://www.youtube.com/@acikkaynakci"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M5 4.2h14A4 4 0 0 1 23 8.2v7.6a4 4 0 0 1-4 4H5a4 4 0 0 1-4-4V8.2a4 4 0 0 1 4-4ZM9.7 8.2v7.6L16.3 12Z"/></svg>YouTube'da abone ol</a></div>
+</div>
+<p class="note">Bu rehber Anthropic'ten bağımsızdır.<br>Son kontrol: 30 Aralık 2026, Claude Code 2.1.358</p>
+<p class="legal">Çerez ve izleme yok. Site GitHub Pages üzerinde durur, GitHub güvenlik için ziyaretçinin IP adresini kaydeder (<a href="https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement">GitHub gizlilik bildirimi</a>). <a href="https://sites.google.com/view/acikkaynakci">Impressum</a></p></div></footer>
+
+<script>{
+  const byId = id => document.getElementById(id);
+  byId('switch').addEventListener('click', () => {
+    const on = byId('summary').hidden;
+    byId('detail').hidden = on;
+    byId('summary').hidden = !on;
+    byId('view').textContent = on ? 'Sonra' : 'Önce';
+    byId('switch').textContent = on ? '/focus kapat' : '/focus aç';
+  });
+  document.querySelectorAll('.box').forEach(box => {
+    const button = box.querySelector('button'), label = box.querySelector('span');
+    const sample = box.querySelector('pre'), title = label.textContent;
+    button.setAttribute('aria-label', 'Kopyala (' + title + ')');
+    let timer;
+    button.addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(sample.textContent);
+        label.textContent = 'Kopyalandı';
+      } catch {
+        const range = document.createRange(), selection = getSelection();
+        range.selectNodeContents(sample);
+        selection.removeAllRanges();
+        selection.addRange(range);
+        label.textContent = 'Metin seçildi. Ctrl+C ya da ⌘C ile kopyala.';
+      }
+      clearTimeout(timer);
+      timer = setTimeout(() => label.textContent = title, 4500);
+    });
+  });
+}</script>
+</body></html>
