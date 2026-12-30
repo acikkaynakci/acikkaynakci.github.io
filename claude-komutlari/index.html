@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Claude Code'da az bilinen 5 komut</title><meta name="description" content="/focus, /btw, /rewind, /goal ve /insights: ne işe yarar, neden kullanılır, adım adım nasıl yapılır."><meta property="og:title" content="Claude Code'da az bilinen 5 komut"><meta property="og:description" content="/focus, /btw, /rewind, /goal ve /insights: ne işe yarar, neden kullanılır, adım adım nasıl yapılır."><meta property="og:image" content="https://acikkaynakci.github.io/assets/logo.png"><meta property="og:url" content="https://acikkaynakci.github.io/claude-komutlari/"><link rel="icon" href="/assets/logo.png"><style>@font-face{font-family:Barlow;font-weight:500;font-display:swap;src:url(/assets/barlow-latin-500.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+2000-206F,U+20AC}@font-face{font-family:Barlow;font-weight:500;font-display:swap;src:url(/assets/barlow-latin-ext-500.woff2) format("woff2");unicode-range:U+0100-0130,U+0132-024F,U+1E00-1EFF}@font-face{font-family:Barlow;font-weight:700;font-display:swap;src:url(/assets/barlow-latin-700.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+2000-206F,U+20AC}@font-face{font-family:Barlow;font-weight:700;font-display:swap;src:url(/assets/barlow-latin-ext-700.woff2) format("woff2");unicode-range:U+0100-0130,U+0132-024F,U+1E00-1EFF}@font-face{font-family:"Big Shoulders Display";font-weight:900;font-display:swap;src:url(/assets/bsd-latin-900.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+2000-206F,U+20AC}@font-face{font-family:"Big Shoulders Display";font-weight:900;font-display:swap;src:url(/assets/bsd-latin-ext-900.woff2) format("woff2");unicode-range:U+0100-0130,U+0132-024F,U+1E00-1EFF}
+<html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Claude Code'da az bilinen 5 komut</title><meta name="description" content="/focus, /btw, /doctor prompt-audit, /goal ve /insights: ne işe yarar, neden kullanılır, adım adım nasıl yapılır."><meta property="og:title" content="Claude Code'da az bilinen 5 komut"><meta property="og:description" content="/focus, /btw, /doctor prompt-audit, /goal ve /insights: ne işe yarar, neden kullanılır, adım adım nasıl yapılır."><meta property="og:image" content="https://acikkaynakci.github.io/assets/logo.png"><meta property="og:url" content="https://acikkaynakci.github.io/claude-komutlari/"><link rel="icon" href="/assets/logo.png"><style>@font-face{font-family:Barlow;font-weight:500;font-display:swap;src:url(/assets/barlow-latin-500.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+2000-206F,U+20AC}@font-face{font-family:Barlow;font-weight:500;font-display:swap;src:url(/assets/barlow-latin-ext-500.woff2) format("woff2");unicode-range:U+0100-0130,U+0132-024F,U+1E00-1EFF}@font-face{font-family:Barlow;font-weight:700;font-display:swap;src:url(/assets/barlow-latin-700.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+2000-206F,U+20AC}@font-face{font-family:Barlow;font-weight:700;font-display:swap;src:url(/assets/barlow-latin-ext-700.woff2) format("woff2");unicode-range:U+0100-0130,U+0132-024F,U+1E00-1EFF}@font-face{font-family:"Big Shoulders Display";font-weight:900;font-display:swap;src:url(/assets/bsd-latin-900.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+2000-206F,U+20AC}@font-face{font-family:"Big Shoulders Display";font-weight:900;font-display:swap;src:url(/assets/bsd-latin-ext-900.woff2) format("woff2");unicode-range:U+0100-0130,U+0132-024F,U+1E00-1EFF}
 :root{color-scheme:light dark;--bg:light-dark(#F7F1E5,#1B1E22);--ink:light-dark(#1F2226,#F4EBDD);--soft:light-dark(#4A525B,#B9BFC5);--sheet:light-dark(#FFFDF8,#272B30);--line:light-dark(#DCD0BA,#3D434A);--yel:#FFC21A;--dark:#1F2226;--green:light-dark(#0F5B46,#5FC9A6)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}html{scroll-padding-top:24px}
@@ -94,7 +94,7 @@ samp{font-size:.92em;font-weight:700}
   <div class="in">
     <div class="say">
       <h1>Claude Code'da az bilinen 5 komut</h1>
-      <p>Kodları gizle, araya soru sıkıştır, bozulanı geri al. Hedefi ver, Claude sen uyurken çalışsın.</p>
+      <p>Kodları gizle, araya soru sıkıştır, çelişen talimatları bul. Hedefi ver, Claude sen uyurken çalışsın.</p>
       <a class="go" href="#liste">5 komutu gör ↓</a>
     </div>
     <div class="terminal" role="group" aria-label="Köşe Kahve örneği">
@@ -126,7 +126,7 @@ samp{font-size:.92em;font-weight:700}
   <nav class="index" aria-label="Komutlar">
     <a href="#focus"><strong>/focus</strong><span>Kodları gizle, cevabı gör.</span></a>
     <a href="#btw"><strong>/btw</strong><span>İşi bölmeden soru sor.</span></a>
-    <a href="#rewind"><strong>/rewind</strong><span>Eski hâline dön.</span></a>
+    <a href="#doctor"><strong>/doctor prompt-audit</strong><span>Çelişen talimatı bul.</span></a>
     <a href="#goal"><strong>/goal</strong><span>Hedefi ver, Claude devam etsin.</span></a>
     <a href="#insights"><strong>/insights</strong><span>Nerede takıldığını gör.</span></a>
   </nav>
@@ -170,32 +170,29 @@ samp{font-size:.92em;font-weight:700}
   <p class="tip"><b>Bilmen iyi olur.</b> Cevap o ana kadar konuşulanlara dayanır. Claude bu soru için yeni dosya açamaz.</p>
 </div></section>
 
-<section class="band cmd" id="rewind"><div class="in">
-  <h2>/rewind</h2>
+<section class="band cmd" id="doctor"><div class="in">
+  <h2>/doctor prompt-audit</h2>
   <div class="two">
     <div>
-      <h3>Ne işe yarar?</h3><p>Seçtiğin mesajı göndermeden önceki hâle dönebilirsin. Dosyaları, sohbeti ya da ikisini birden geri alırsın.</p>
-      <h3>Neden kullanırsın?</h3><p>“Sipariş ver düğmesini biraz büyüt” dedin. Düğme menüyü kapladı. Sohbet kalsın, düğme eski boyuna dönsün istiyorsun.</p>
+      <h3>Ne işe yarar?</h3><p>Claude'a verdiğin kalıcı talimatları tarar. Eskimiş olanları ve birbiriyle çelişenleri bulur, her biri için düzeltme önerir.</p>
+      <h3>Neden kullanırsın?</h3><p>Köşe Kahve'nin <code>CLAUDE.md</code> dosyasında hem “Hep kısa yaz” hem “Uzun uzun anlat” yazıyor. Claude ikisine birden uyamaz. Sen de sözünü dinlemediğini sanırsın.</p>
     </div>
     <div><h3>Adım adım</h3>
       <ol>
-        <li><div><code>/rewind</code> yazıp Enter'a bas. Gönderdiğin mesajlar listelenir.</div></li>
-        <li><div>Ok tuşlarıyla düğmeyi büyütmek istediğin mesaja gel. Enter'a bas.</div></li>
-        <li><div>Dosya listesini kontrol et. Bu örnekte <b>Restore code</b> seçeneğine gel. Enter ile onayla. Vazgeçersen onaylamadan Esc ile geri dön.</div></li>
+        <li><div><code>/doctor prompt-audit</code> yazıp Enter'a bas. Claude dosyalarını okur, biraz bekle.</div></li>
+        <li><div>Raporu oku. Hangi dosyanın hangi satırında sorun olduğu ve önerilen düzeltme yazar.</div></li>
+        <li><div>Beğendiğin düzeltmeleri uygulamasını iste. Sen istemeden hiçbir dosya değişmez.</div></li>
       </ol>
-      <div class="box"><div class="head"><span aria-live="polite">Menüyü aç</span><button type="button">Kopyala</button></div><pre tabindex="0">/rewind</pre></div>
+      <div class="box"><div class="head"><span aria-live="polite">Talimatları tara</span><button type="button">Kopyala</button></div><pre tabindex="0">/doctor prompt-audit</pre></div>
     </div>
   </div>
-  <h3 class="choices">Menüde hangisini seçeyim?</h3>
+  <h3 class="choices">Nelere bakar?</h3>
   <dl>
-    <dt>Restore code and conversation</dt><dd>Dosyaları ve sohbeti geri al.</dd>
-    <dt>Restore conversation</dt><dd>Sohbeti geri al. Dosyalar kalsın.</dd>
-    <dt>Restore code</dt><dd>Dosyaları geri al. Sohbet kalsın.</dd>
-    <dt>Summarize from here</dt><dd>Bu noktadan sonrasını özetle.</dd>
-    <dt>Summarize up to here</dt><dd>Bu noktadan öncesini özetle. Sonraki mesajlar kalsın.</dd>
-    <dt>Never mind</dt><dd>Hiçbir şeyi değiştirmeden mesaj listesine dön.</dd>
+    <dt>CLAUDE.md, CLAUDE.local.md, AGENTS.md</dt><dd>Claude'un her oturumda okuduğu talimatlar.</dd>
+    <dt>.claude klasörleri</dt><dd>Projendeki ve kullanıcı klasöründeki kurallar, skill'ler, komutlar ve yardımcı ajanlar.</dd>
+    <dt>Tek dosya</dt><dd>Yalnız birine baksın istersen yolunu ekle: <code>/doctor prompt-audit CLAUDE.md</code></dd>
   </dl>
-  <p class="tip"><b>Bilmen iyi olur.</b> Dosya bütünüyle geri döner. Sonradan eklediklerini saklamak için önce bir kopyasını al.</p>
+  <p class="tip"><b>Bilmen iyi olur.</b> Tarama plan kullanımından harcar. Tek başına <code>/doctor</code> ise talimatlarını değil, kurulumunu ve ayarlarını kontrol eder.</p>
 </div></section>
 
 <section class="band make cmd" id="goal"><div class="in">
@@ -255,7 +252,7 @@ samp{font-size:.92em;font-weight:700}
 <section class="band"><div class="in"><h2>Takılırsan</h2>
   <div class="know">
     <div><h3>/focus tam ekran istiyor</h3><p><code>/tui fullscreen</code> yaz. Claude Code yeniden açılınca <code>/focus</code> yaz. Klasik görünüme <code>/tui default</code> ile dönebilirsin.</p></div>
-    <div><h3>Restore code görünmüyor</h3><p>Bu seçenek, o noktada geri alınacak dosya değişikliği varsa çıkar. Sadece Bash komutlarıyla değişen dosyaları Claude Code takip etmez.</p></div>
+    <div><h3>/doctor prompt-audit çalışmıyor</h3><p>Claude Code 2.1.283 ya da daha yeni olmalı. Sürümünü terminalde <code>claude --version</code> ile gör, <code>claude update</code> ile güncelle.</p></div>
     <div><h3>Hedef durdu ama iş yarım kaldı</h3><p><samp>Goal ended by its own stop rule</samp> yazıyorsa belirlediğin sınıra geldin. Altındaki nedeni oku. Devam etmek için yeni bir sınırla hedefi tekrar yaz.</p></div>
     <div><h3>Raporda oturumlar eksik</h3><p>Çok kısa oturumlar atlanır. Diğer cihazlardaki sohbetler de rapora girmez. Rapordaki sayılar farklıysa parantez içindeki sayı toplamı gösterir.</p></div>
   </div>
